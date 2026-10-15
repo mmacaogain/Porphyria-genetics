@@ -1,0 +1,8 @@
+# Historical and working analysis datasets are kept local until reviewed.
+data/source/*.csv
+
+# Regenerable analysis products.
+outputs/figures/*
+outputs/tables/*
+
+!.gitkeep
