@@ -36,3 +36,33 @@ The first reproducible workflows should be:
 
 New scripts should not call `setwd()`, depend on objects from an interactive R
 session, or overwrite the Shiny application's generated database.
+
+## Reproduce the updated ICCP Figure 3
+
+From the repository root, run:
+
+```powershell
+& 'C:\Program Files\R\R-4.2.2\bin\Rscript.exe' Analysis/scripts/reproduce_figure_3.R
+```
+
+In RStudio, run the complete file rather than executing it line-by-line:
+
+```r
+source("Analysis/scripts/reproduce_figure_3.R")
+```
+
+If the repository is not the RStudio project and you need to run selected
+lines, configure its analysis directory once in the session:
+
+```r
+Sys.setenv(
+  PORPHYRIA_ANALYSIS_DIR =
+    "C:/Users/mmaca/Code/git/Porphyria-genetics/Analysis"
+)
+```
+
+The script recreates the seven-panel predictor analysis from Figure 3 of the
+ICCP 2024 poster. Panels B-F include HMBS, PPOX, CPOX, UROD, and FECH. Panels A
+and G remain HMBS-only because the experimental functional reference field is
+an HMBS activity assay. Figures are written to `outputs/figures/`, and the AUC,
+median, and consensus-model audit tables are written to `outputs/tables/`.
